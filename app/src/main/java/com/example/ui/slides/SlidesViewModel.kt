@@ -290,8 +290,8 @@ class SlidesViewModel(
                 elements = slide.elements.map { el ->
                     if (el.id != elementId) el
                     else el.copy(
-                        xPercent = (el.xPercent + dxPercent).coerceIn(0f, 1f - el.widthPercent),
-                        yPercent = (el.yPercent + dyPercent).coerceIn(0f, 1f - el.heightPercent)
+                        xPercent = (el.xPercent + dxPercent).coerceIn(-el.widthPercent + 0.05f, 0.95f),
+                        yPercent = (el.yPercent + dyPercent).coerceIn(-el.heightPercent + 0.05f, 0.95f)
                     )
                 }
             )
