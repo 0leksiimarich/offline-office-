@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Offline Office</string>
+    <string name="nav_home">Головна</string>
+    <string name="nav_files">Мої файли</string>
+    <string name="nav_search">Пошук</string>
+    <string name="nav_settings">Налаштування</string>
+    <string name="module_writer">Writer</string>
+    <string name="module_writer_sub">Текстові документи</string>
+    <string name="module_sheets">Sheets</string>
+    <string name="module_sheets_sub">Електронні таблиці</string>
+    <string name="module_slides">Slides</string>
+    <string name="module_slides_sub">Презентації</string>
+    <string name="action_create_new">Створити файл</string>
+    <string name="action_open_file">Відкрити файл</string>
+    <string name="section_recent">Нещодавні документи</string>
+    <string name="offline_badge">100% Автономно</string>
+    <string name="autosave_saved">Збережено локально</string>
+</resources>

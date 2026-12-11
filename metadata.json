@@ -1,0 +1,6 @@
+{
+  "name": "Offline Office",
+  "description": "Автономний офісний пакет для Android: Writer, Sheets і Slides без інтернету.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
