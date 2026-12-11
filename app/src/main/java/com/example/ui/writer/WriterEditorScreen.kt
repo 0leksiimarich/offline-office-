@@ -95,6 +95,11 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -393,15 +398,16 @@ fun WriterEditorScreen(
                             .background(MaterialTheme.colorScheme.background),
                         contentAlignment = Alignment.TopCenter
                     ) {
-                        Card(
+                        Surface(
                             modifier = Modifier
                                 .widthIn(max = 780.dp)
                                 .fillMaxSize()
                                 .padding(horizontal = 10.dp, vertical = 10.dp),
                             shape = RoundedCornerShape(4.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color.White),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                            color = Color.White,
+                            contentColor = Color(0xFF111827),
+                            border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
+                            shadowElevation = 1.dp
                         ) {
                             Column(modifier = Modifier.fillMaxSize()) {
                                 val blocks = state.document.blocks
@@ -416,7 +422,7 @@ fun WriterEditorScreen(
                                             viewModel.focusOrAddBottomParagraph()
                                         },
                                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 22.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    verticalArrangement = Arrangement.spacedBy(0.dp)
                                 ) {
                                     itemsIndexed(blocks, key = { _, b -> b.id }) { idx, block ->
                                         val isActive = block.id == state.activeBlockId
@@ -444,7 +450,8 @@ fun WriterEditorScreen(
                                             onAddTableCol = { viewModel.addTableColumn(block.id) },
                                             onRemoveTableRow = { viewModel.removeTableRow(block.id) },
                                             onImageCaptionChange = { viewModel.updateImageCaption(block.id, it) },
-                                            onDeleteBlock = { viewModel.deleteBlock(block.id) }
+                                            onDeleteBlock = { viewModel.deleteBlock(block.id) },
+                                            onMergeWithPrevious = { viewModel.mergeEmptyBlockWithPrevious(block.id) }
                                         )
                                     }
                                 }
@@ -849,7 +856,8 @@ private fun WriterBlockEditor(
     onAddTableCol: () -> Unit,
     onRemoveTableRow: () -> Unit,
     onImageCaptionChange: (String) -> Unit,
-    onDeleteBlock: () -> Unit
+    onDeleteBlock: () -> Unit,
+    onMergeWithPrevious: () -> Unit
 ) {
     when (block.type) {
         WriterBlockType.TABLE -> {
@@ -1033,6 +1041,14 @@ private fun WriterBlockEditor(
                         .weight(1f)
                         .focusRequester(focusRequester)
                         .onFocusChanged { if (it.isFocused) onFocus() }
+                        .onPreviewKeyEvent { ev ->
+                            if (ev.type == KeyEventType.KeyDown && ev.key == Key.Backspace &&
+                                block.text.isEmpty() && !isFirstBlock
+                            ) {
+                                onMergeWithPrevious()
+                                true
+                            } else false
+                        }
                 )
             }
         }
