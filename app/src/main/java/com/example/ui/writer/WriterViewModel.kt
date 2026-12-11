@@ -411,6 +411,17 @@ class WriterViewModel(
         }
     }
 
+    fun mergeEmptyBlockWithPrevious(blockId: String) {
+        val doc = currentDoc ?: return
+        val idx = doc.blocks.indexOfFirst { it.id == blockId }
+        if (idx <= 0) return
+        val prev = doc.blocks[idx - 1]
+        if (prev.type == WriterBlockType.TABLE || prev.type == WriterBlockType.IMAGE) return
+        activeBlockId = prev.id
+        pendingFocusBlockId = prev.id
+        pushMutation { d -> d.copy(blocks = d.blocks.filterNot { it.id == blockId }) }
+    }
+
     fun deleteBlock(blockId: String) {
         pushMutation { doc ->
             if (doc.blocks.size <= 1) {
