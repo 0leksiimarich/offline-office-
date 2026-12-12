@@ -691,8 +691,7 @@ private fun InteractiveSlideCanvas(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(16f / 9f)
+            .aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
             .pointerInput(editable) {
                 if (editable) {
                     detectTapGestures { onSelectElement(null) }
